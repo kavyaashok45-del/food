@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Flow</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #f9f9f9;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  padding: 15px 5%;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+  width: 50px;
+  margin-right: 10px;
+}
+
+.hero {
+  height: 100vh;
+  background: url("https://images.unsplash.com/photo-1606787366850-de6330128bfc") center/cover;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-size: 3rem;
+}
+
+.hero button {
+  padding: 12px 25px;
+  background: #ff6b00;
+  border: none;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.section {
+  padding: 60px 5%;
+  text-align: center;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  width: 220px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+iframe {
+  width: 100%;
+  height: 1200px;
+  border: none;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+.fade-in {
+  animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="https://img.freepik.com/premium-vector/food-logo-design-with-leaf-creative-concept-premium-vector_526458-2675.jpg?w=360" class="logo">
+  <h2>Food Flow</h2>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Food Management Through the Web</h1>
+    <p>Reduce waste. Feed people.</p>
+    <button onclick="scrollToOptions()">Get Started</button>
+  </div>
+</section>
+
+<section class="section" id="options">
+  <h2>Choose Your Action</h2>
+
+  <div class="cards">
+    <div class="card" onclick="showSection('donate')">
+      <h3>🍱 Donate Food</h3>
+    </div>
+
+    <div class="card" onclick="showSection('collect')">
+      <h3>🚚 Collect Food</h3>
+    </div>
+  </div>
+</section>
+
+<!-- DONATE -->
+<section id="donate" class="section hidden">
+  <h2>Donate Food</h2>
+
+  <!-- FIRST FORM -->
+  <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfXJjlijwFg9AA1-AKOyJMJh7Xkx0ZhfYWQcztXc9UB3Lf2vg/viewform?embedded=true">
+    Loading…
+  </iframe>
+</section>
+
+<!-- COLLECT -->
+<section id="collect" class="section hidden">
+  <h2>Collect Food</h2>
+
+  <!-- SECOND FORM -->
+  <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSepco8vD_b3U36N4Zy-T1q6CaYVyY1ZTCIZ51xGFoQNbOVt3A/viewform?embedded=true">
+    Loading…
+  </iframe>
+</section>
+
+<script>
+function scrollToOptions(){
+  document.getElementById("options").scrollIntoView({ behavior: "smooth" });
+}
+
+function showSection(section){
+  document.getElementById("donate").classList.add("hidden");
+  document.getElementById("collect").classList.add("hidden");
+
+  let selected = document.getElementById(section);
+  selected.classList.remove("hidden");
+  selected.classList.add("fade-in");
+
+  selected.scrollIntoView({ behavior: "smooth" });
+}
+
+window.addEventListener("scroll", function(){
+  document.querySelectorAll(".section").forEach(sec => {
+    let top = sec.getBoundingClientRect().top;
+    if(top < window.innerHeight - 100){
+      sec.classList.add("fade-in");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
